@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Portal - Login</title>
+    <link rel="icon" type="image/png" href="https://www.cemsacademy.org/logo.png?v=19">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            height: 100vh;
+            background: linear-gradient(135deg, #8B1538 0%, #2D1B69 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background decorative elements */
+        .bg-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .triangle-1 {
+            top: 10%;
+            left: 5%;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 26px solid rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+        }
+
+        .triangle-2 {
+            top: 20%;
+            right: 8%;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 21px solid rgba(255, 255, 255, 0.08);
+            transform: rotate(145deg);
+        }
+
+        .triangle-3 {
+            bottom: 15%;
+            left: 8%;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 17px solid rgba(255, 255, 255, 0.06);
+            transform: rotate(210deg);
+        }
+
+        .triangle-4 {
+            bottom: 25%;
+            right: 15%;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 31px solid rgba(255, 255, 255, 0.05);
+            transform: rotate(75deg);
+        }
+
+        .dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .dot-1 { top: 30%; left: 12%; }
+        .dot-2 { top: 60%; right: 20%; }
+        .dot-3 { bottom: 40%; left: 25%; }
+        .dot-4 { top: 80%; right: 10%; }
+
+        /* Main login container */
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 950px;
+            width: 90%;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Left section - Warehouse illustration */
+        .warehouse-section {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .warehouse-svg {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+
+        /* Right section - Login form */
+        .login-section {
+            flex: 1;
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .logo-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #1a1f4d;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1f4d;
+            line-height: 1;
+        }
+
+        .system-title {
+            font-size: 16px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        /* Form styling */
+        .login-form {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1a1f4d;
+        }
+
+        .captcha-group {
+            display: flex;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .captcha-display {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: #333;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .captcha-input {
+            flex: 1;
+        }
+
+        .refresh-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: #5a6268;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin: 15px 0;
+        }
+
+        .forgot-password a {
+            color: #1a1f4d;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #1a1f4d;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .login-btn:hover {
+            background: #151a42;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .footer .org-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+
+            .warehouse-section {
+                min-height: 10px;
+                padding: 10px 10px;
+            }
+
+            .login-section {
+                padding: 30px 25px;
+            }
+
+            .captcha-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .captcha-display {
+                margin-bottom: 10px;
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorations -->
+    <div class="bg-decoration">
+        <div class="triangle triangle-1"></div>
+        <div class="triangle triangle-2"></div>
+        <div class="triangle triangle-3"></div>
+        <div class="triangle triangle-4"></div>
+        <div class="dot dot-1"></div>
+        <div class="dot dot-2"></div>
+        <div class="dot dot-3"></div>
+        <div class="dot dot-4"></div>
+    </div>
+
+    <!-- Main login container -->
+    <div class="login-container">
+        <!-- Left section - Warehouse illustration -->
+        <div class="warehouse-section">
+            <img src="cems.gif" alt="Warehouse Illustration">
+        </div>
+
+        <!-- Right section - Login form -->
+        <div class="login-section">
+            <div class="logo-header">
+                <div class="logo-text">Centre of Excellence in Maritime and Shipbuilding</div>
+                <div class="system-title"></br>Supplychain and Logistics E-Learning Portal</div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="userId">User Id:</label>
+                    <input type="text" class="form-input" id="userId" placeholder="Enter a User Id" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password:</label>
+                    <input type="password" class="form-input" id="password" placeholder="Enter password" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="captcha">Enter Captcha:</label>
+                    <div class="captcha-group">
+                        <div class="captcha-display" id="captchaDisplay"></div>
+                        <input type="text" class="form-input captcha-input" id="captcha" placeholder="Enter captcha" required>
+                        <button type="button" class="refresh-btn" id="refreshCaptcha">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <div class="footer">
+                <div class="org-name">Centre of Excellence in Maritime and Shipbuilding</div>
+                <div>NSDRC Compound, beside ESIC Hospital, Naval Park, Gandhigram, Visakhapatnam, Andhra Pradesh 530005</div>
+                <div>www.cemsindia.org/</div>
+                <div>Copyright © CEMS 2017. All rights reserved.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Valid user credentials
+        const validUsers = [
+            'CEMS_01', 'CEMS_02', 'CEMS_03', 'CEMS_04', 'CEMS_05',
+            'CEMS_06', 'CEMS_07', 'CEMS_08', 'CEMS_09', 'CEMS_10',
+            'CEMS_11', 'CEMS_12', 'CEMS_13', 'CEMS_14', 'CEMS_15',
+            'CEMS_16', 'CEMS_17', 'CEMS_18', 'CEMS_19', 'CEMS_20',
+            'CEMS_21', 'CEMS_22', 'CEMS_23', 'CEMS_24', 'CEMS_25',
+            'CEMS_26', 'CEMS_27', 'CEMS_28', 'CEMS_29', 'CEMS_30',
+            'CEMS_31', 'CEMS_32', 'CEMS_33', 'CEMS_34', 'CEMS_35',
+            'CEMS_36', 'CEMS_37', 'CEMS_38', 'CEMS_39', 'CEMS_40'
+        ];
+        const validPassword = 'Admin@2017';
+        let currentCaptcha = '';
+
+        // Generate random alphanumeric captcha
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let captcha = '';
+            for (let i = 0; i < 6; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return captcha;
+        }
+
+        // Display captcha
+        function displayCaptcha() {
+            currentCaptcha = generateCaptcha();
+            document.getElementById('captchaDisplay').textContent = currentCaptcha;
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        // Hide error message
+        function hideError() {
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // Validate form
+        function validateForm(userId, password, captcha) {
+            // Check if user ID is valid
+            if (!validUsers.includes(userId)) {
+                showError('Invalid User ID. Please enter a valid User ID (CEMS_01 to CEMS_40).');
+                return false;
+            }
+
+            // Check if password is correct
+            if (password !== validPassword) {
+                showError('Invalid password. Please check your password.');
+                return false;
+            }
+
+            // Check if captcha matches
+            if (captcha !== currentCaptcha) {
+                showError('Invalid captcha. Please enter the correct captcha.');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCaptcha();
+
+            // Refresh captcha button
+            document.getElementById('refreshCaptcha').addEventListener('click', function() {
+                displayCaptcha();
+                document.getElementById('captcha').value = '';
+                hideError();
+            });
+
+            // Form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                hideError();
+
+                const userId = document.getElementById('userId').value.trim();
+                const password = document.getElementById('password').value;
+                const captcha = document.getElementById('captcha').value.trim();
+
+                // Validate required fields
+                if (!userId || !password || !captcha) {
+                    showError('Please fill in all required fields.');
+                    return;
+                }
+
+                // Validate credentials
+                if (validateForm(userId, password, captcha)) {
+                    // Successful login - redirect to intro
+                    window.location.href = 'intro.html';
+                }
+            });
+
+            // Clear error on input change
+            const inputs = ['userId', 'password', 'captcha'];
+            inputs.forEach(inputId => {
+                document.getElementById(inputId).addEventListener('input', hideError);
+            });
+        });
+    </script>
+</body>
+</html>
